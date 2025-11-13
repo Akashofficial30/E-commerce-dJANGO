@@ -1,0 +1,13 @@
+{% load static %}
+{% extends "shop/base.html" %}
+{% block content %}
+  <h2>Checkout</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label>Name<br><input name="name" required></label><br>
+    <label>Email<br><input name="email" type="email" required></label><br>
+    <label>Address<br><textarea name="address" required></textarea></label><br>
+    <p>Total: Rs. {{ total }}</p>
+    <button class="btn" type="submit">Place Order (demo)</button>
+  </form>
+{% endblock %}

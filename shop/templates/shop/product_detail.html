@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block content %}
+  <div class="product-detail">
+    <div class="image-col">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+      {% else %}
+        <div class="placeholder large">Image</div>
+      {% endif %}
+    </div>
+    <div class="info-col">
+      <h2>{{ product.title }}</h2>
+      <p class="price">Rs. {{ product.price }}</p>
+      <p>{{ product.description }}</p>
+      <form action="{% url 'shop:add_to_cart' product.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">Add to cart</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

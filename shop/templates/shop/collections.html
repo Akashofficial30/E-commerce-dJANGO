@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block content %}
+  <h2>Collections</h2>
+  <div class="collections-list">
+    {% for c in collections %}
+      <div class="collection">
+        <a href="{{ c.get_absolute_url }}"><h3>{{ c.title }}</h3></a>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
